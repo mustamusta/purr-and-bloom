@@ -1,0 +1,2 @@
+{ "name": "Purr & Bloom", "short_name": "Purr & Bloom", "start_url": "./", "display": "fullscreen", "orientation": "portrait",
+  "background_color": "#FFF8EE", "theme_color": "#FFF8EE", "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }
