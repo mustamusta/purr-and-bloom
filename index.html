@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Purr &amp; Bloom</title><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-title" content="Purr &amp; Bloom"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#FFF8EE;overflow:hidden;position:fixed;inset:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#box{position:absolute;inset:0;display:flex;justify-content:center}
+canvas{height:100%;width:100%;outline:none;display:block}
+@media (min-aspect-ratio:3/4){canvas{width:auto;aspect-ratio:9/19.5}}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:20px -apple-system,sans-serif;color:#4A4055;background:#FFF8EE;white-space:pre-line}
+#turn{display:none;position:absolute;inset:0;z-index:9;align-items:center;justify-content:center;text-align:center;padding:24px;font:22px -apple-system,sans-serif;color:#4A4055;background:#FFF8EE}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#turn{display:flex}}
+html.land canvas{width:100%!important;aspect-ratio:auto!important}html.land #turn{display:none!important}
+</style></head><body><div id="turn"></div><div id="box"><canvas id="c" tabindex="-1"></canvas></div><div id="msg">Purr & Bloom</div>
+<script src="Build/WebTest.loader.js?v=20270102141839"></script>
+<script>
+if(/[?&]landscape\b/.test(location.search))document.documentElement.className='land'; // test: landscape (2026-12-22)
+var msg=document.getElementById('msg');
+// The page speaks the language of the phone: loading, hold upright, could not start.
+var say={ja:['読み込み中','スマホをたてに持ってね','起動できませんでした：'],tr:['yükleniyor','Telefonunu dik tut lütfen','Başlatılamadı:']}[(navigator.language||'').slice(0,2)]||['loading','Please hold your phone upright','Could not start:'];
+msg.textContent='Purr & Bloom\n'+say[0]+'…';document.getElementById('turn').textContent=say[1];
+var start=createUnityInstance,kept=new Promise(function(ok){setTimeout(ok,2000);try{var w=navigator.serviceWorker;if(w.controller)return ok();
+w.addEventListener('controllerchange',ok);w.register('keep.js').catch(ok)}catch(e){ok()}});
+createUnityInstance=function(){var a=arguments;return kept.then(function(){return start.apply(null,a)})};
+createUnityInstance(document.getElementById('c'),{dataUrl:'Build/WebTest.data?v=20270102141839',frameworkUrl:'Build/WebTest.framework.js?v=20270102141839',codeUrl:'Build/WebTest.wasm?v=20270102141839',
+streamingAssetsUrl:'StreamingAssets',companyName:'PurrAndBloom',productName:'Purr & Bloom',productVersion:'1.0.0',
+autoSyncPersistentDataPath:true,matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2)},
+function(p){msg.textContent='Purr & Bloom\n'+say[0]+' '+Math.round(p*100)+'%'}).then(function(u){window.unity=u;var n=3;(function next(){n--?requestAnimationFrame(next):msg.style.display='none'})()})
+.catch(function(e){msg.textContent=say[2]+'\n'+e});
+</script></body></html>
